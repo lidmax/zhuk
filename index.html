@@ -1,32 +1,62 @@
-<!DOCTYPE html>
+<!doctype html>
+
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Жук его знает</title>
-    <style>
-        body {
-            margin: 0;
-            min-height: 100vh;
-            display: grid;
-            place-items: center;
-            background: linear-gradient(#e6f5ff, #fff9e8, #ddf2d4);
-            font-family: Georgia, serif;
-            color: #355c42;
-            text-align: center;
-        }
-        main { padding: 24px; }
-        .beetle { font-size: 90px; }
-        h1 { font-size: clamp(36px, 8vw, 72px); }
-        p { font-size: 20px; line-height: 1.6; }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Жук его знает</title>
+<style>
+* { box-sizing: border-box }
+body { margin:0; min-height:100vh; text-align:center; color:#24463d;
+  font:18px/1.55 Georgia,serif; background:linear-gradient(#e2f4fa,#fff9eb 48%,#e8f3d9) }
+main { width:min(94%,1080px); margin:auto; padding:6vh 0 }
+h1 { font-size:clamp(34px,7vw,78px); line-height:1.1; letter-spacing:-.04em; margin:12px 0 }
+p { margin:0 auto 1em; text-wrap:balance }
+section { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin:40px auto }
+article { background:#fffaf0; border-radius:48% 48% 22px 22px / 30% 30% 22px 22px;
+  overflow:hidden; box-shadow:0 8px 22px #39583216 }
+img { width:100%; aspect-ratio:1; display:block; mix-blend-mode:multiply }
+h2 { margin:0 0 8px; font-size:30px; color:var(--ink) }
+article p { padding:0 20px 12px; font:16px/1.5 system-ui,sans-serif }
+small { font:600 12px system-ui,sans-serif; letter-spacing:.18em; color:#516d57 }
+video { width:min(100%,760px); border-radius:20px }
+@media(max-width:740px) {
+  section { grid-template-columns:1fr; max-width:370px; margin:28px auto }
+}
+</style>
 </head>
 <body>
-    <main>
-        <div class="beetle">🪲</div>
-        <h1>Жук его знает</h1>
-        <p>Маленькие жучки с большими историями.</p>
-        <p>🌼 Скоро здесь появится наша коллекция! 🌿</p>
-    </main>
+<main>
+  <small>ИСТОРИИ С ПОЛЯНКИ</small>
+  <h1>Жук его знает</h1>
+  <p>Маленькие жучки с большими историями.</p>
+  <section aria-label="Знакомься с жучками">
+    <article style="--ink:#69448b">
+      <img src="violet.png" alt="Сонный фиолетовый жучок в зелёной шапочке">
+      <h2>Баклажик</h2>
+      <p>Заснул под ромашкой и во сне придумал, как переплыть ручей. Осталось проснуться и вспомнить.</p>
+    </article>
+    <article style="--ink:#225f87">
+      <img src="blue.png" alt="Голубой жучок в синих крапинках">
+      <h2>Капелька</h2>
+      <p>Собирает утреннюю росу. Если приглядеться, в каждой капле помещается целая полянка.</p>
+    </article>
+    <article style="--ink:#844724">
+      <img src="brown.png" alt="Коричневый рогатый жучок с листочками на спине">
+      <h2>Орешек</h2>
+      <p>Нашёл два листочка и весь день носил их на спине. Вдруг друзьям понадобятся паруса?</p>
+    </article>
+  </section>
+  <h2>Как жучки через ручей переправлялись</h2>
+  <p id="notice">Скоро здесь появится мультфильм.</p>
+  <video hidden controls playsinline preload="metadata" aria-label="Мультфильм про жучков"></video>
+</main>
+<script>
+const film = document.querySelector('video');
+const notice = document.getElementById('notice');
+film.onloadedmetadata = () => { film.hidden = false; notice.hidden = true; };
+film.onerror = () => { film.hidden = true; notice.hidden = false; };
+film.src = 'film.mp4';
+</script>
 </body>
 </html>
