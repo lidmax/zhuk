@@ -5,6 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Жук его знает</title>
+<link rel="icon" type="image/png" sizes="128x128" href="./favicon.png">
 <style>
 * { box-sizing: border-box }
 body { margin:0; min-height:100vh; text-align:center; color:#24463d;
@@ -15,7 +16,8 @@ p { margin:0 auto 1em; text-wrap:balance }
 section { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin:40px auto }
 article { background:#fffaf0; border-radius:48% 48% 22px 22px / 30% 30% 22px 22px;
   overflow:hidden; box-shadow:0 8px 22px #39583216 }
-img { width:100%; aspect-ratio:1; display:block; mix-blend-mode:multiply }
+h1 img { display:block; width:min(94%,620px); height:auto; margin:0 auto }
+article img { width:100%; aspect-ratio:1; display:block; mix-blend-mode:multiply }
 h2 { margin:0 0 8px; font-size:30px; color:var(--ink) }
 article p { padding:0 20px 12px; font:16px/1.5 system-ui,sans-serif }
 small { font:600 12px system-ui,sans-serif; letter-spacing:.18em; color:#516d57 }
@@ -28,7 +30,7 @@ video { width:min(100%,760px); border-radius:20px }
 <body>
 <main>
   <small>ИСТОРИИ С ПОЛЯНКИ</small>
-  <h1>Жук его знает</h1>
+  <h1><img src="./logo.webp" width="1200" height="259" alt="Жук его знает!"></h1>
   <p>Маленькие жучки с большими историями.</p>
   <section aria-label="Знакомься с жучками">
     <article style="--ink:#69448b">
