@@ -13,7 +13,7 @@ body { margin:0; min-height:100vh; text-align:center; color:#24463d;
 main { width:min(94%,1080px); margin:auto; padding:6vh 0 }
 h1 { font-size:clamp(34px,7vw,78px); line-height:1.1; letter-spacing:-.04em; margin:12px 0 }
 p { margin:0 auto 1em; text-wrap:balance }
-section { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin:40px auto }
+section { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:22px; margin:40px auto }
 article { background:#fffaf0; border-radius:48% 48% 22px 22px / 30% 30% 22px 22px;
   overflow:hidden; box-shadow:0 8px 22px #39583216 }
 h1 img { display:block; width:min(94%,620px); height:auto; margin:0 auto }
@@ -22,7 +22,12 @@ h2 { margin:0 0 8px; font-size:30px; color:var(--ink) }
 article p { padding:0 20px 12px; font:16px/1.5 system-ui,sans-serif }
 small { font:600 12px system-ui,sans-serif; letter-spacing:.18em; color:#516d57 }
 video { width:min(100%,760px); border-radius:20px }
-@media(max-width:740px) {
+article h2 { font-size:clamp(24px,2.3vw,26px) }
+@media(max-width:1080px) {
+  section { grid-template-columns:repeat(2,1fr); max-width:760px }
+  article h2 { font-size:clamp(24px,4vw,30px) }
+}
+@media(max-width:600px) {
   section { grid-template-columns:1fr; max-width:370px; margin:28px auto }
 }
 </style>
@@ -47,6 +52,12 @@ video { width:min(100%,760px); border-radius:20px }
       <img src="brown.png" alt="Коричневый рогатый жучок с листочками на спине">
       <h2>Жучок-боровичок</h2>
       <p>Нашёл два листочка и весь день носил их на спине. Вдруг друзьям понадобятся паруса?</p>
+    </article>
+    <article id="kakavasya" style="--ink:#943938">
+      <img src="kakavasya.webp" alt="Пушистая мушка с красными глазами и голубыми крылышками">
+      <h2>Какавася</h2>
+      <p>Однажды нашла под листочком что-то ужасно пахучее и решила, что это сокровище. Теперь ищет, кому бы его подарить.</p>
+      <p><em>«Фу, какая гадость! Надо попробовать!»</em></p>
     </article>
   </section>
   <h2>Как жучки через ручей переправлялись</h2>
