@@ -13,7 +13,10 @@ body { margin:0; min-height:100vh; text-align:center; color:#24463d;
 main { width:min(94%,1080px); margin:auto; padding:6vh 0 }
 h1 { font-size:clamp(34px,7vw,78px); line-height:1.1; letter-spacing:-.04em; margin:12px 0 }
 p { margin:0 auto 1em; text-wrap:balance }
-section { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:22px; margin:40px auto }
+section { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:22px; margin:40px auto }
+section > article { grid-column:span 2 }
+section > article:nth-child(4) { grid-column:2 / span 2 }
+section > article:nth-child(5) { grid-column:4 / span 2 }
 article { background:#fffaf0; border-radius:48% 48% 22px 22px / 30% 30% 22px 22px;
   overflow:hidden; box-shadow:0 8px 22px #39583216 }
 h1 img { display:block; width:min(94%,620px); height:auto; margin:0 auto }
@@ -28,12 +31,17 @@ article p { padding:0 20px 12px; font:16px/1.5 system-ui,sans-serif }
 small { font:600 12px system-ui,sans-serif; letter-spacing:.18em; color:#516d57 }
 video { width:min(100%,760px); border-radius:20px }
 article h2 { font-size:clamp(24px,2.3vw,26px) }
+#dyusha p { margin-bottom:0.8em; padding-bottom:0 }
+#dyusha p:last-child { padding-bottom:18px }
 @media(max-width:1080px) {
-  section { grid-template-columns:repeat(2,1fr); max-width:760px }
+  section { grid-template-columns:repeat(4,1fr); max-width:760px }
+  section > article:nth-child(4) { grid-column:span 2 }
+  section > article:nth-child(5) { grid-column:2 / span 2 }
   article h2 { font-size:clamp(24px,4vw,30px) }
 }
 @media(max-width:600px) {
   section { grid-template-columns:1fr; max-width:370px; margin:28px auto }
+  section > article, section > article:nth-child(4), section > article:nth-child(5) { grid-column:auto }
 }
 </style>
 </head>
@@ -64,6 +72,14 @@ article h2 { font-size:clamp(24px,2.3vw,26px) }
       <p>Однажды нашла под листочком что-то ужасно пахучее и решила, что это сокровище. Теперь ищет, кому бы его подарить.</p>
       <p><em>«Фу, какая гадость! Надо попробовать!»</em></p>
     </article>
+    <article id="dyusha" style="--ink:#38703B">
+      <img src="dyusha.webp" alt="Красная божья коровка с чёрными пятнами на солнечной полянке, за ней завядший цветок">
+      <h2>Дюша</h2>
+      <p><em>Маленькая, сладкая, с газиками.</em></p>
+      <p>Однажды Дюша решила искупаться в тёплой лужице.</p>
+      <p>— Ого! Джакузи! — обрадовался Невдуплёныш и плюхнулся рядом.</p>
+      <p>После того как Дюша ушла, он ещё полчаса искал на дне кнопку.</p>
+    </article>
   </section>
   <h2>Как жучки через ручей переправлялись</h2>
   <p id="notice">Скоро здесь появится мультфильм.</p>
@@ -78,3 +94,4 @@ film.src = 'film.mp4';
 </script>
 </body>
 </html>
+
