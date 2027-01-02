@@ -71,6 +71,7 @@ article h2 { font-size:clamp(24px,2.3vw,26px) }
       <h2>Какавася</h2>
       <p>Однажды нашла под листочком что-то ужасно пахучее и решила, что это сокровище. Теперь ищет, кому бы его подарить.</p>
       <p><em>«Фу, какая гадость! Надо попробовать!»</em></p>
+      <p><a style="color:var(--ink)" href="#kakavasya-film">▶ Смотреть мультфильм</a></p>
     </article>
     <article id="dyusha" style="--ink:#38703B">
       <img src="dyusha.webp" alt="Красная божья коровка с чёрными пятнами на солнечной полянке, за ней завядший цветок">
@@ -84,8 +85,14 @@ article h2 { font-size:clamp(24px,2.3vw,26px) }
   <h2>Как жучки через ручей переправлялись</h2>
   <p id="notice">Скоро здесь появится мультфильм.</p>
   <video hidden controls playsinline preload="metadata" aria-label="Мультфильм про жучков"></video>
+  <h2 id="kakavasya-film">Какавася. Дело вкуса</h2>
+  <video controls playsinline preload="metadata" controlslist="nodownload" style="aspect-ratio:3/2" aria-labelledby="kakavasya-film" src="kakavasya.mp4"></video>
 </main>
+
 <script>
+document.querySelectorAll('video').forEach(player => player.addEventListener('play', () => {
+  document.querySelectorAll('video').forEach(other => { if (other !== player) other.pause(); });
+}));
 const film = document.querySelector('video');
 const notice = document.getElementById('notice');
 film.onloadedmetadata = () => { film.hidden = false; notice.hidden = true; };
